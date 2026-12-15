@@ -1,0 +1,45 @@
+{
+  "version": 3,
+  "updated_at": "2026-11-18",
+  "channels": [
+    {
+      "id": "src-official",
+      "name": "学校官网（公开详情页）",
+      "type": "web",
+      "enabled": true,
+      "note": "给具体详情页 URL；首页/栏目页会被拒绝（见 docs/crawl-howto.md）"
+    },
+    {
+      "id": "src-user",
+      "name": "用户投递（粘贴/转发）",
+      "type": "manual",
+      "enabled": true,
+      "note": "主链路：人工投喂质量最高，配合 OCR 处理海报"
+    },
+    {
+      "id": "src-local-mirror",
+      "name": "本地镜像页（演示用）",
+      "type": "web",
+      "enabled": true,
+      "max": 3,
+      "list_url": "http://127.0.0.1:8899/index.html"
+    },
+    {
+      "id": "src-campus-api",
+      "name": "校园系统接口（预留插槽）",
+      "type": "campus-api",
+      "enabled": false,
+      "endpoint": "data/mock/campus_api_notices.json",
+      "adapter": "campus_sync",
+      "note": "接口开放前用 mock 验证数据流；不连接任何真实系统，不涉及账号凭证",
+      "field_map": {
+        "id": "noticeId",
+        "title": "title",
+        "body": "content",
+        "published": "publishTime",
+        "url": "url",
+        "dept": "dept"
+      }
+    }
+  ]
+}

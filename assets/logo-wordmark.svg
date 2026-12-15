@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 160"
+     width="540" height="160" role="img" aria-label="活动雷达 Campus Event Radar">
+  <!-- 深色背景版本：把 #1E2A5A 全部换成 #FFFFFF 即可 -->
+  <defs>
+    <radialGradient id="bgw" cx="38%" cy="62%" r="78%">
+      <stop offset="0%" stop-color="#2A3C7A"/>
+      <stop offset="100%" stop-color="#1E2A5A"/>
+    </radialGradient>
+  </defs>
+  <g transform="translate(24 16) scale(0.250000)">
+    <circle cx="256" cy="256" r="256" fill="url(#bgw)"/>
+    <path d="M 343.5 246.8 A 88.0 88.0 0 0 1 265.2 168.5" fill="none" stroke="#FFFFFF" stroke-width="28" stroke-linecap="round" stroke-opacity="1.0"/>
+    <path d="M 403.2 240.5 A 148.0 148.0 0 0 1 271.5 108.8" fill="none" stroke="#FFFFFF" stroke-width="24" stroke-linecap="round" stroke-opacity="0.82"/>
+    <path d="M 462.9 234.3 A 208.0 208.0 0 0 1 277.7 49.1" fill="none" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" stroke-opacity="0.64"/>
+    <circle cx="256" cy="256" r="32" fill="#FFFFFF"/>
+  </g>
+  <text x="178" y="110" fill="#1E2A5A"
+        font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, Noto Sans CJK SC, sans-serif"
+        font-size="84" font-weight="600" letter-spacing="2">活动雷达</text>
+</svg>

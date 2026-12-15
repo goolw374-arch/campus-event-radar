@@ -1,0 +1,21 @@
+[
+  {
+    "user_id": "anon-001",
+    "nickname": "小舟",
+    "tags": [
+      "竞赛"
+    ],
+    "channel": "QQ私聊",
+    "note": "示例用户，未使用任何真实学号/手机号",
+    "is_operator": true,
+    "interests": {
+      "讲座": 0.0,
+      "竞赛": 9.1172,
+      "比赛": 9.1172
+    },
+    "muted_tags": [
+      "讲座"
+    ],
+    "updated_at": "2026-11-22"
+  }
+]

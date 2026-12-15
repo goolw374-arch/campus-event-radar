@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 545" width="1280" height="545">
+<defs><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#4F6BED"/></marker></defs>
+<rect width="1280" height="545" fill="#FFFFFF"/>
+<text x="40" y="52" fill="#1E2A5A" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="30" font-weight="700">一条通知的旅程</text>
+<text x="40" y="82" fill="#6B7280" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="16">从"有人随手一转"到"有人收到提醒"，中间发生了什么</text>
+<rect x="60" y="130" width="172" height="150" rx="12" fill="#EEF2FF" stroke="#4F6BED" stroke-width="2"/>
+<text x="146.0" y="168" fill="#4F6BED" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle">1 收</text>
+<text x="146.0" y="196" fill="#1F2937" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="14" text-anchor="middle">粘贴 / @机器人</text>
+<text x="146.0" y="218" fill="#1F2937" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="14" text-anchor="middle">抓网页 / 投稿</text>
+<text x="146.0" y="262" fill="#6B7280" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="12.5" text-anchor="middle">原文落盘 data/raw/</text>
+<line x1="236" y1="205" x2="254" y2="205" stroke="#4F6BED" stroke-width="2.5" marker-end="url(#arw)"/>
+<rect x="258" y="130" width="172" height="150" rx="12" fill="#EEF2FF" stroke="#4F6BED" stroke-width="2"/>
+<text x="344.0" y="168" fill="#4F6BED" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle">2 洗</text>
+<text x="344.0" y="196" fill="#1F2937" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="14" text-anchor="middle">脱敏 → 判是否活动</text>
+<text x="344.0" y="218" fill="#1F2937" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="14" text-anchor="middle">抽 12 字段 → 日期归一</text>
+<text x="344.0" y="262" fill="#6B7280" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="12.5" text-anchor="middle">缺字段进 pending</text>
+<line x1="434" y1="205" x2="452" y2="205" stroke="#4F6BED" stroke-width="2.5" marker-end="url(#arw)"/>
+<rect x="456" y="130" width="172" height="150" rx="12" fill="#EEF2FF" stroke="#4F6BED" stroke-width="2"/>
+<text x="542.0" y="168" fill="#4F6BED" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle">3 合</text>
+<text x="542.0" y="196" fill="#1F2937" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="14" text-anchor="middle">同一活动多来源</text>
+<text x="542.0" y="218" fill="#1F2937" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="14" text-anchor="middle">比对 → 合并 / 冲突</text>
+<text x="542.0" y="262" fill="#6B7280" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="12.5" text-anchor="middle">冲突不选值</text>
+<line x1="632" y1="205" x2="650" y2="205" stroke="#4F6BED" stroke-width="2.5" marker-end="url(#arw)"/>
+<rect x="654" y="130" width="172" height="150" rx="12" fill="#EEF2FF" stroke="#4F6BED" stroke-width="2"/>
+<text x="740.0" y="168" fill="#4F6BED" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle">4 存</text>
+<text x="740.0" y="196" fill="#1F2937" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="14" text-anchor="middle">events.json</text>
+<text x="740.0" y="218" fill="#1F2937" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="14" text-anchor="middle">来源可追溯</text>
+<text x="740.0" y="262" fill="#6B7280" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="12.5" text-anchor="middle">只增不删，可回滚</text>
+<line x1="830" y1="205" x2="848" y2="205" stroke="#4F6BED" stroke-width="2.5" marker-end="url(#arw)"/>
+<rect x="852" y="130" width="172" height="150" rx="12" fill="#EEF2FF" stroke="#4F6BED" stroke-width="2"/>
+<text x="938.0" y="168" fill="#4F6BED" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle">5 排</text>
+<text x="938.0" y="196" fill="#1F2937" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="14" text-anchor="middle">召回（过期/屏蔽/窗口）</text>
+<text x="938.0" y="218" fill="#1F2937" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="14" text-anchor="middle">五因子精排 + 频控</text>
+<text x="938.0" y="262" fill="#6B7280" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="12.5" text-anchor="middle">每条给 reasons</text>
+<line x1="1028" y1="205" x2="1046" y2="205" stroke="#4F6BED" stroke-width="2.5" marker-end="url(#arw)"/>
+<rect x="1050" y="130" width="172" height="150" rx="12" fill="#EEF2FF" stroke="#4F6BED" stroke-width="2"/>
+<text x="1136.0" y="168" fill="#4F6BED" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle">6 达</text>
+<text x="1136.0" y="196" fill="#1F2937" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="14" text-anchor="middle">对话回复 / digests</text>
+<text x="1136.0" y="218" fill="#1F2937" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="14" text-anchor="middle">企微 / QQ 原路</text>
+<text x="1136.0" y="262" fill="#6B7280" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="12.5" text-anchor="middle">dropped 有原因</text>
+<rect x="1046" y="130" width="0" height="0" fill="none"/>
+<rect x="60" y="300" width="1160" height="58" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-dasharray="7 6" stroke-width="2"/>
+<text x="80" y="326" fill="#5B21B6" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="15" font-weight="700">按需旁路：event-verify 核验</text>
+<text x="80" y="346" fill="#6D28D9" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="13">用户问「这条靠谱吗」时，按来源类型/数量、可回源链接、缺失字段、冲突数加权给 0–100 分与逐项理由；只给证据强度，不判真伪、不改字段</text>
+<path d="M 900 372 C 900 412, 300 412, 300 372" fill="none" stroke="#EF4444" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arw)"/>
+<text x="600" y="428" fill="#B91C1C" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="14" text-anchor="middle">用户报错 → corrections.jsonl → 暂停推送（不改字段，交主办方确认）</text>
+<rect x="40" y="462" width="280" height="56" rx="8" fill="#ECFDF5" stroke="#10B981"/>
+<text x="54" y="485" fill="#065F46" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="15" font-weight="700">✔ 不漏　入库宁多勿漏</text>
+<text x="54" y="505" fill="#047857" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="12">入库端</text>
+<rect x="340" y="462" width="280" height="56" rx="8" fill="#ECFDF5" stroke="#10B981"/>
+<text x="354" y="485" fill="#065F46" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="15" font-weight="700">✔ 不猜　缺字段标待确认</text>
+<text x="354" y="505" fill="#047857" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="12">入库端</text>
+<rect x="640" y="462" width="280" height="56" rx="8" fill="#ECFDF5" stroke="#10B981"/>
+<text x="654" y="485" fill="#065F46" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="15" font-weight="700">✔ 不烦　每天≤3条 · 同类≤2条</text>
+<text x="654" y="505" fill="#047857" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="12">推送端</text>
+<rect x="940" y="462" width="280" height="56" rx="8" fill="#ECFDF5" stroke="#10B981"/>
+<text x="954" y="485" fill="#065F46" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="15" font-weight="700">✔ 可查　每条带来源与原因</text>
+<text x="954" y="505" fill="#047857" font-family="Microsoft YaHei, Source Han Sans SC, PingFang SC, sans-serif" font-size="12">推送端</text>
+</svg>

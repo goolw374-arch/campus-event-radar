@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "sent": [
+    {
+      "user_id": "anon-001",
+      "event_id": "evt-f2139a994b",
+      "date": "2026-11-22",
+      "sent_at": "2026-11-22T19:17:31"
+    },
+    {
+      "user_id": "anon-001",
+      "event_id": "evt-3f0cd7eece",
+      "date": "2026-11-22",
+      "sent_at": "2026-11-22T20:01:39"
+    },
+    {
+      "user_id": "anon-001",
+      "event_id": "evt-1a746e22f4",
+      "date": "2026-11-22",
+      "sent_at": "2026-11-22T20:01:39"
+    }
+  ]
+}

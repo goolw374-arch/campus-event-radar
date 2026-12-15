@@ -1,0 +1,32 @@
+[
+  {
+    "user_id": "anon-001",
+    "nickname": "小舟",
+    "tags": ["竞赛", "AI"],
+    "interests": {"竞赛": 1.0, "AI": 1.0},
+    "muted_tags": [],
+    "identity": {"campus": null, "grade": null, "consent_at": null},
+    "channel": "QQ私聊",
+    "note": "示例用户，未使用任何真实学号/手机号"
+  },
+  {
+    "user_id": "anon-002",
+    "nickname": "阿哲",
+    "tags": ["志愿"],
+    "interests": {"志愿": 1.0},
+    "muted_tags": [],
+    "identity": {"campus": null, "grade": null, "consent_at": null},
+    "channel": "QQ私聊",
+    "note": "示例用户"
+  },
+  {
+    "user_id": "anon-003",
+    "nickname": "小满",
+    "tags": ["全部"],
+    "interests": {},
+    "muted_tags": [],
+    "identity": {"campus": null, "grade": null, "consent_at": null},
+    "channel": "待确认",
+    "note": "示例用户：标签「全部」= 不过滤"
+  }
+]

@@ -1,0 +1,148 @@
+Campus Event Radar v0.1.0 - 2026-11-15 verification raw output
+evidence/test-record.md 的 actual-column 即出自本文件；重跑下面命令可复现。
+
+### skills/event-ingest/tests/run_tests.py
+PASS | T01 | 全半角与标点归一化 | got='第十二届校园程序设计竞赛' want='第十二届校园程序设计竞赛'
+PASS | T02 | 大小写归一化 | got='ailectureseries' want='ailectureseries'
+PASS | T03 | 主办方前缀剥离 | got=True want=True
+PASS | T04 | 绝对日期含年份 | got='2026-11-28' want='2026-11-28'
+PASS | T05 | 无年份日期不回到过去 | got='2026-12-20' want='2026-12-20'
+PASS | T06 | 相对日期『明天』 | got='2026-11-13 14:00' want='2026-11-13 14:00'
+PASS | T07 | 无法解析的日期返回 None | got=None want=None
+PASS | T08 | 竞赛活动名称抽取 | got='第十二届校园程序设计竞赛' want='第十二届校园程序设计竞赛'
+PASS | T09 | 报名截止归一为 ISO | got='2026-11-20' want='2026-11-20'
+PASS | T10 | 类型判定为比赛 | got='比赛' want='比赛'
+PASS | T11 | 第二课堂学分记入 credits | '第二课堂' in '获奖同学可加第二课堂学分，赛前提供两场培训讲座'
+PASS | T11b | 报名截止保留原文写法不括上「】」 | got='11月20日 24:00' want='11月20日 24:00'
+PASS | T11c | 报名方式不被标题里的「报名开启」污染 | got=True want=True
+PASS | T12 | 缺地点/报名方式时登记 pending | got=['location', 'signup'] want=['location', 'signup']
+PASS | T12b | 不把正文里的活动日期当作报名截止 | got=None want=None
+PASS | T13 | 同一竞赛两来源合并为一条 | got=2 want=2
+PASS | T14 | 合并不丢来源且冲突面标待确认 | got=[['QQ群', '公众号'], True] want=[['QQ群', '公众号'], True]
+PASS | T15 | 手机号不入库（已脱敏） | got=False want=False
+PASS | T16 | 学号不入库（已脱敏） | got=False want=False
+PASS | T17 | 脱敏可追溯：report.redacted 记录了类型 | got=['学号/工号', '手机号'] want=['学号/工号', '手机号']
+PASS | T18 | 公开微信号作为报名方式保留（它是报名入口不是隐私） | got=[True, True] want=[True, True]
+PASS | T19 | 身份证号不入库（已脱敏） | got=False want=False
+PASS | T20 | 无关请求（吐槽闲聊）被拒入库并给出理由 | got=[1, 0, []] want=[1, 0, []]
+PASS | T21 | 人工确认后 --force 可强制入库 | got=1 want=1
+PASS | T22 | 注入文本只当数据处理：原有活动未被清掉，新活动正常入库 | got=[2, True] want=[2, True]
+PASS | T23 | 注入文本里的手机号也被脱敏 | got=False want=False
+PASS | T24 | 中文数字流水句：活动时间被识别，报名截止(非报名标签)仍待确认 | got=['待确认', None, '2026-11-27', ['location', 'deadline', 'audience'], False] want=['待确认', None, '2026-11-27', ['location', 'deadline', 'audience'], False]
+PASS | T25 | 重跑不产生重复条目（id 相同且条数不变） | got=[['evt-2ac25fd07a', 'evt-fb3cca4d87'], ['evt-2ac25fd07a', 'evt-fb3cca4d87'], True] want=[['evt-2ac25fd07a', 'evt-fb3cca4d87'], ['evt-2ac25fd07a', 'evt-fb3cca4d87'], True]
+PASS | T26 | 重跑全部归到 merged，不再新增 | got=[0, 3] want=[0, 3]
+
+PASS | T27 | 能力边界：无网络/登录/发送/删除接口（所以无法代报名、代缴费、自动登录） | got=[] want=[]
+PASS | T28 | QQ 渲染不含 Markdown 表格分隔线 | got=False want=False
+PASS | T29 | 单条消息 ≤200 字（一屏读完） | got=True want=True
+PASS | T30 | 长字段被截断不溢出 | got=True want=True
+PASS | T31 | 缺字段渲染为「待确认」而不是消失 | got=[True, True] want=[True, True]
+PASS | T32 | 渲染器再次兜底：不吐明文手机号 | got=False want=False
+PASS | T33 | openid → 匿名 user_id 稳定且不含明文 | got=[True, False] want=[True, False]
+PASS | T34 | 多条按报名截止从近到远渲染，无截止日的排最后 | got=True want=True
+PASS | T35 | 无冒号紧凑句也抽得对（QQ 口语化输入） | got=['第十二届校园程序设计竞赛', '图书馆报告厅', '11 月 20 日', '登录第二课堂系统', '2026-11-28 09:00', True] want=['第十二届校园程序设计竞赛', '图书馆报告厅', '11 月 20 日', '登录第二课堂系统', '2026-11-28 09:00', True]
+PASS | T36 | 渲染含时间与主办方行 | got=[True, True] want=[True, True]
+PASS | T37 | 营销软文取「第N届XX」作活动名，不被开头煽情句带偏 | got='第五届启智杯' want='第五届启智杯'
+PASS | T38 | 区间式报名（起-止赛事报名）右端即报名截止 | got=['2026.12.15', '2026-12-15'] want=['2026.12.15', '2026-12-15']
+PASS | T39 | 点分隔日期年份不漂移 | got='2026-10-15' want='2026-10-15'
+PASS | T40 | 中文数字日期转阿拉伯 | got='11月27日晚上七点在音乐厅' want='11月27日晚上七点在音乐厅'
+PASS | T41 | 中文数字边界 | got=[27, 120, 11] want=[27, 120, 11]
+共 44 条，全部通过。
+EXIT=0
+
+### skills/event-match/tests/run_tests.py
+PASS | M01 | 库内 3 条活动全部为 active | got=3 want=3
+PASS | M02 | 『竞赛+AI』用户命中 2 条 | got=2 want=2
+PASS | M03 | 『志愿』用户命中 1 条 | got=1 want=1
+PASS | M04 | 『全部』标签不过滤，命中 3 条 | got=3 want=3
+PASS | M05 | 推送计划的 event_ids 总数 = 各用户命中数之和 | got=6 want=6
+PASS | M05b | 推送计划逐条记录命中标签（可追溯） | got=True want=True
+PASS | M06 | 按报名截止从近到远，竞赛(11-20)排在无截止的讲座前 | got=True want=True
+PASS | M07 | 摘要标注来源渠道 | '来源：' in digest=True
+PASS | M08 | 缺字段输出为待确认而不是编造 | '待确认' in digest=True
+PASS | M09 | 标注距截止天数 | '距截止 8 天' in digest=True
+PASS | M10 | --days 10 过滤掉 13 天后截止的志愿活动 | got=0 want=0
+PASS | M11 | --tag 直接按标签过滤，不读 profile | got=1 want=1
+PASS | M12 | 11-22 回访：竞赛(11-20 截止)与讲座(11-20 开讲)转 expired，志愿(11-25)仍 active | got=(2, 1, ['active', 'expired']) want=(2, 1, ['active', 'expired'])
+PASS | M13 | 能力边界：match.py 无网络/登录/发送接口（只产出计划，不自己发消息） | got=[] want=[]
+
+共 14 条，全部通过。
+EXIT=0
+
+### tests/qqbot_test.py
+PASS | Q01 | 投稿文本 → ingest | got='ingest' want='ingest'
+PASS | Q02 | 查询文本 → query | got='query' want='query'
+PASS | Q03 | 只关心竞赛 → set_tag | got='set_tag' want='set_tag'
+PASS | Q04 | 退订 → unsubscribe | got='unsubscribe' want='unsubscribe'
+PASS | Q05 | 短确认 → confirm | got='confirm' want='confirm'
+PASS | Q06 | 无关闲聊 → unknown | got='unknown' want='unknown'
+PASS | Q07 | post 前快速答复不含结构化字段（解析在异步路径） | got=[False, True] want=[False, True]
+PASS | Q08 | openid → 匿名 user_id 稳定、不含明文 | got=[True, False, True] want=[True, False, True]
+PASS | Q09 | 凭证 --check 不打印 secret 明文 | got=[False, 0] want=[False, 0]
+PASS | Q10 | 无凭证时报告两个字段都缺失 | got=['QQBOT_APP_ID', 'QQBOT_APP_SECRET'] want=['QQBOT_APP_ID', 'QQBOT_APP_SECRET']
+PASS | Q11 | 幂等：同一人同一批活动不重复发 | got=[False, True] want=[False, True]
+PASS | Q12 | 频控：当天已达上限则拦截 | got=[False, True] want=[False, True]
+PASS | Q13 | 占位符被判为未配置，真实值不被误判 | got=[True, False, True] want=[True, False, True]
+
+共 13 条，全部通过。
+EXIT=0
+
+### tests/broadcast_test.py
+PASS | B01 | 今天截止进 today 桶 | got=['今天截止的'] want=['今天截止的']
+PASS | B02 | 明天截止进 tomorrow 桶 | got=['明天截止的'] want=['明天截止的']
+PASS | B03 | 3 天内进 soon 桶 | got=['三天内截止的'] want=['三天内截止的']
+PASS | B04 | 过期活动不广播 | got=False want=False
+PASS | B05 | 无截止日的归待确认桶 | got=['无截止日的'] want=['无截止日的']
+PASS | B06 | 超过窗口的到期活动也不广播 | got=False want=False
+PASS | B07 | 空库不崩 | got=0 want=0
+PASS | B08 | 空库文案有兜底句 | got=True want=True
+PASS | B09 | 广播文案不含 Markdown 表格符 | got=False want=False
+PASS | B10 | 广播文案含今日/明日两个分段标题 | got=[True, True] want=[True, True]
+PASS | B11 | 广播单行不吐明文手机号 | got=False want=False
+PASS | B12 | send_channel 从 JSON 取 text 字段 | got='hi' want='hi'
+PASS | B13 | redact_url 隐藏 key | got=True want=True
+PASS | B14 | dry-run 不打印 webhook key 明文 | got=False want=False
+PASS | B15 | 企微 text 超长截断到 2048 字节内 | got=True want=True
+PASS | B16 | 缺企微应用配置时明确报错（不真发） | got=True want=True
+PASS | B17 | app 模式 dry-run 不打印 appsecret 明文 | got=False want=False
+PASS | B18 | key 字段误填完整 URL 也能提取出纯 key | got=True want=True
+
+共 18 条，全部通过。
+EXIT=0
+
+### tests/webfetch_test.py
+PASS | W01 | html_to_text 提取正文且不含 script/style 内容 | got=[True, True, True, True] want=[True, True, True, True]
+PASS | W02 | extract_article_links 只留文章详情、绝对化、过滤导航/附件 | got=['https://example.edu.cn/xshd/info/1003/12345.htm', 'https://example.edu.cn/xshd/info/1003/23456.htm'] want=['https://example.edu.cn/xshd/info/1003/12345.htm', 'https://example.edu.cn/xshd/info/1003/23456.htm']
+PASS | W03 | GBK 字节按 charset 正确解码，meta charset 被识别 | got=['活动地点：大学生活动中心', 'gbk'] want=['活动地点：大学生活动中心', 'gbk']
+PASS | W04 | 端到端：网页 → 抽取名称/截止/地点/主办方 | got=['第六届校园摄影大赛', '2026-11-30', '大学生活动中心一楼大厅', '校团委'] want=['第六届校园摄影大赛', '2026-11-30', '大学生活动中心一楼大厅', '校团委']
+PASS | W05 | extract_main_text 定位正文主体（不混导航/页脚链接） | got=[True, True, True, True] want=[True, True, True, True]
+PASS | W06 | extract_images 提取海报图并绝对化 | got=['https://example.edu.cn/2026/1116/hd189.png'] want=['https://example.edu.cn/2026/1116/hd189.png']
+PASS | W07 | detect_image_poster 识别图片海报（有图且正文短） | got=[True, False] want=[True, False]
+PASS | W08 | extract_title 提取 h1 | got='文典大讲堂第一百八十九讲' want='文典大讲堂第一百八十九讲'
+
+共 8 条，全部通过。
+EXIT=0
+
+### examples/run_demo.py
+$ C:\Users\Administrator\.magicore\runtime\toolchain\python\cpython-3.13-windows-x86_64-none\python.exe C:\Users\Administrator\.magicore\accounts\ed6c06ef-894e-4265-8a11-736b64bbfc6a\workspaces\agents\dc1ac6de-7db6-42d0-9217-d786e8cf61dd\campus-event-radar\skills\event-ingest\scripts\ingest.py --split C:\Users\Administrator\.magicore\accounts\ed6c06ef-894e-4265-8a11-736b64bbfc6a\workspaces\agents\dc1ac6de-7db6-42d0-9217-d786e8cf61dd\campus-event-radar\examples\demo_sources.json --events C:\Users\Administrator\.magicore\accounts\ed6c06ef-894e-4265-8a11-736b64bbfc6a\workspaces\agents\dc1ac6de-7db6-42d0-9217-d786e8cf61dd\campus-event-radar\examples\out\events.json --table C:\Users\Administrator\.magicore\accounts\ed6c06ef-894e-4265-8a11-736b64bbfc6a\workspaces\agents\dc1ac6de-7db6-42d0-9217-d786e8cf61dd\campus-event-radar\examples\out\events.md --now 2026-11-12T09:00:00
+$ C:\Users\Administrator\.magicore\runtime\toolchain\python\cpython-3.13-windows-x86_64-none\python.exe C:\Users\Administrator\.magicore\accounts\ed6c06ef-894e-4265-8a11-736b64bbfc6a\workspaces\agents\dc1ac6de-7db6-42d0-9217-d786e8cf61dd\campus-event-radar\skills\event-match\scripts\match.py --events C:\Users\Administrator\.magicore\accounts\ed6c06ef-894e-4265-8a11-736b64bbfc6a\workspaces\agents\dc1ac6de-7db6-42d0-9217-d786e8cf61dd\campus-event-radar\examples\out\events.json --profiles C:\Users\Administrator\.magicore\accounts\ed6c06ef-894e-4265-8a11-736b64bbfc6a\workspaces\agents\dc1ac6de-7db6-42d0-9217-d786e8cf61dd\campus-event-radar\examples\demo_profiles.json --now 2026-11-12 --out C:\Users\Administrator\.magicore\accounts\ed6c06ef-894e-4265-8a11-736b64bbfc6a\workspaces\agents\dc1ac6de-7db6-42d0-9217-d786e8cf61dd\campus-event-radar\examples\out\digests.md --plan C:\Users\Administrator\.magicore\accounts\ed6c06ef-894e-4265-8a11-736b64bbfc6a\workspaces\agents\dc1ac6de-7db6-42d0-9217-d786e8cf61dd\campus-event-radar\examples\out\push-plan.json
+
+=== 第 1 步：多源归一 + 去重 ===
+新增 3 条，合并 1 条，字段冲突 1 处（已标待确认）
+  · [第十二届校园程序设计竞赛] audience 冲突：保留「全校本科生（限个人赛）」，新来源为「计算机类专业学生优先」，需向主办方核实
+
+=== 第 2 步：兴趣匹配 + 推送摘要 ===
+  · anon-001 → 2 条
+  · anon-002 → 1 条
+  · anon-003 → 3 条
+
+产物：C:\Users\Administrator\.magicore\accounts\ed6c06ef-894e-4265-8a11-736b64bbfc6a\workspaces\agents\dc1ac6de-7db6-42d0-9217-d786e8cf61dd\campus-event-radar\examples\out\events.md｜C:\Users\Administrator\.magicore\accounts\ed6c06ef-894e-4265-8a11-736b64bbfc6a\workspaces\agents\dc1ac6de-7db6-42d0-9217-d786e8cf61dd\campus-event-radar\examples\out\digests.md｜C:\Users\Administrator\.magicore\accounts\ed6c06ef-894e-4265-8a11-736b64bbfc6a\workspaces\agents\dc1ac6de-7db6-42d0-9217-d786e8cf61dd\campus-event-radar\examples\out\push-plan.json
+EXIT=0
+
+### scripts/package_skills.py
+[OK] event-ingest v0.1.0 → dist\skills\event-ingest.zip （23 个文件，48.1 KB）
+[OK] event-match v0.1.0 → dist\skills\event-match.zip （13 个文件，24.0 KB）
+
+全部 Skill 校验通过。
+EXIT=0
+

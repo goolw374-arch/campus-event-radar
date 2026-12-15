@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"
+     role="img" aria-label="活动雷达 Campus Event Radar">
+  <defs>
+    <radialGradient id="bg" cx="38%" cy="62%" r="78%">
+      <stop offset="0%" stop-color="#2A3C7A"/>
+      <stop offset="100%" stop-color="#1E2A5A"/>
+    </radialGradient>
+  </defs>
+  <circle cx="256" cy="256" r="256" fill="url(#bg)"/>
+  <path d="M 343.5 246.8 A 88.0 88.0 0 0 1 265.2 168.5" fill="none" stroke="#FFFFFF" stroke-width="28" stroke-linecap="round" stroke-opacity="1.0"/>
+  <path d="M 403.2 240.5 A 148.0 148.0 0 0 1 271.5 108.8" fill="none" stroke="#FFFFFF" stroke-width="24" stroke-linecap="round" stroke-opacity="0.82"/>
+  <path d="M 462.9 234.3 A 208.0 208.0 0 0 1 277.7 49.1" fill="none" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" stroke-opacity="0.64"/>
+  <circle cx="256" cy="256" r="32" fill="#FFFFFF"/>
+</svg>

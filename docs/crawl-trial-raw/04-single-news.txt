@@ -1,0 +1,38 @@
+﻿python.exe : Traceback (most recent call last):
+所在位置 行:6 字符: 96
++ ... -8'; $out = & python scripts/fetch_web.py --url "https://news.ahu.edu ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\Users\Administrator\.magicore\accounts\ed6c06ef-894e-4265-8a11-736b64bbfc6a\workspaces\agents\dc1ac6de-7db6-
+42d0-9217-d786e8cf61dd\campus-event-radar\scripts\fetch_web.py", line 375, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\Users\Administrator\.magicore\accounts\ed6c06ef-894e-4265-8a11-736b64bbfc6a\workspaces\agents\dc1ac6de-7db6-
+42d0-9217-d786e8cf61dd\campus-event-radar\scripts\fetch_web.py", line 335, in main
+    html, final = fetch_html(args.url)
+                  ~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Administrator\.magicore\accounts\ed6c06ef-894e-4265-8a11-736b64bbfc6a\workspaces\agents\dc1ac6de-7db6-
+42d0-9217-d786e8cf61dd\campus-event-radar\scripts\fetch_web.py", line 273, in fetch_html
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\urllib\request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\urllib\request.py", line 493, in open
+    response = meth(req, response)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\urllib\request.py", line 602, in http_respon
+se
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\urllib\request.py", line 531, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\urllib\request.py", line 464, in _call_chain
+    result = func(*args)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\urllib\request.py", line 611, in http_error_
+default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 412: Precondition Failed
+

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"
+     role="img" aria-label="活动雷达 Campus Event Radar（单色）">
+  <!-- 单色版：默认 currentColor，可在白底/深底使用；无渐变、无透明度差异 -->
+  <g fill="none" stroke="currentColor" stroke-linecap="round">
+    <path d="M 343.5 246.8 A 88.0 88.0 0 0 1 265.2 168.5" stroke-width="28"/>
+    <path d="M 403.2 240.5 A 148.0 148.0 0 0 1 271.5 108.8" stroke-width="24"/>
+    <path d="M 462.9 234.3 A 208.0 208.0 0 0 1 277.7 49.1" stroke-width="20"/>
+  </g>
+  <circle cx="256" cy="256" r="32" fill="currentColor"/>
+</svg>

@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CredibilityReport",
+  "description": "event-verify 对一条活动记录的可信度核验报告。注意：这是证据强度评分，不是真伪判定；分数低不代表信息是假的，只代表证据不足。",
+  "type": "object",
+  "required": ["name", "score", "level", "reasons", "note"],
+  "additionalProperties": false,
+  "properties": {
+    "name": { "type": "string", "description": "被核验记录的名称；记录缺失名称时为「(未命名记录)」" },
+    "score": { "type": "integer", "minimum": 0, "maximum": 100, "description": "证据强度分：基础分 40 + 8 项特征加减，截断到 0–100" },
+    "level": { "enum": ["高", "中", "低", "存疑"], "description": "分档：≥80 高 / 60–79 中 / 40–59 低 / <40 存疑" },
+    "reasons": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "逐项加减分理由，每行以 +N 或 -N 结尾；未截断时各项之和 == score − 40（用例 V10 核对）。零加减的规则不出现，截断时末尾追加一行「截断：… +0」"
+    },
+    "note": {
+      "type": "string",
+      "const": "这是证据强度评分，不是真伪判定；分数低不代表信息是假的，只代表证据不足。"
+    }
+  },
+  "examples": [
+    {
+      "name": "第十二届校园程序设计竞赛",
+      "score": 82,
+      "level": "高",
+      "reasons": [
+        "来源类型：公众号 +15",
+        "来源数量：2 个来源 +10",
+        "可回源链接：有（1 条 http 链接） +10",
+        "缺失字段：pending 1 项（audience） -6",
+        "冲突：1 条 -10"
+      ],
+      "note": "这是证据强度评分，不是真伪判定；分数低不代表信息是假的，只代表证据不足。"
+    }
+  ]
+}

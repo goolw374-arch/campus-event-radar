@@ -1,0 +1,35 @@
+# 本地密钥与凭证：永不提交
+.env.local
+.env
+
+# Python 运行时产物
+__pycache__/
+*.pyc
+
+# 录屏与证据原始文件体积大，且可能含个人信息，不提交
+evidence/recordings/*.mp4
+evidence/screenshots/*.png
+evidence/screenshots/*.jpg
+
+# 演示产物（可再生成）
+examples/out/
+
+# 运行时产物（可再生成，不入库、不进提交包）
+data/digests.md
+data/push-plan.json
+data/events.md
+data/.fetch_batch.tmp.json
+data/sent-log.json
+data/_seed-backup-*/
+data/_tmp_extra_notice.txt
+
+# 原文落盘临时文件
+raw_*.txt
+data/raw/
+
+# 赛事提交材料（参赛信息表、学籍截图、答辩 PPT、演示录屏）：不随公开仓库发布
+提交材料/
+evidence/recordings/
+evidence/screenshots/
+data/inbox/*.txt
+data/mock/*.html

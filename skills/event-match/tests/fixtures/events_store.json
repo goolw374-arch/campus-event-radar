@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "updated_at": "2026-11-12T09:00:00",
+  "events": [
+    {
+      "id": "evt-fb3cca4d87",
+      "name": "第十二届校园程序设计竞赛",
+      "aliases": [
+        "第十二届校园程序设计竞赛报名开启",
+        "计算机学院通知：第十二届校园程序设计竞赛"
+      ],
+      "category": "比赛",
+      "event_time": "2026年11月28日 9:00-17:00",
+      "location": "图书馆报告厅",
+      "deadline": "11月20日 24:00",
+      "audience": "全校本科生（限个人赛）",
+      "signup": "登录第二课堂系统搜索“程序设计竞赛”提交，或扫描海报上的报名二维码",
+      "organizer": "计算机学院团委",
+      "source": [
+        "公众号",
+        "QQ群"
+      ],
+      "source_url": [
+        "https://mp.weixin.qq.com/s/DEMO-COMPETE"
+      ],
+      "credits": "获奖同学可加第二课堂学分，赛前提供两场培训讲座",
+      "deadline_iso": "2026-11-20",
+      "event_time_iso": "2026-11-28 09:00",
+      "tags": [
+        "竞赛"
+      ],
+      "status": "active",
+      "confidence": "部分待确认",
+      "pending": [
+        "audience"
+      ],
+      "privacy": [],
+      "raw": "【第十二届校园程序设计竞赛报名开启】\n活动时间：2026年11月28日 9:00-17:00\n活动地点：图书馆报告厅\n面向对象：全校本科生（限个人赛）\n报名截止：11月20日 24:00\n报名方式：登录第二课堂系统搜索“程序设计竞赛”提交，或扫描海报上的报名二维码\n主办单位：计算机学院团委\n备注：获奖同学可加第二课堂学分，赛前提供两场培训讲座。",
+      "created_at": "2026-11-12T09:00:00",
+      "updated_at": "2026-11-12T09:00:00"
+    },
+    {
+      "id": "evt-2ac25fd07a",
+      "name": "志愿招募｜车站春运志愿服务",
+      "aliases": [
+        "志愿招募｜车站春运志愿服务开始报名"
+      ],
+      "category": "志愿",
+      "event_time": "2026年12月5日—12月20日（周末上岗）",
+      "location": "大学生活动中心一楼大厅",
+      "deadline": "11月25日 12:00",
+      "audience": "大二、大三学生，能连续参加 3 天以上",
+      "signup": "扫描推送内二维码填写表格，审核通过后入群",
+      "organizer": "校青年志愿者协会",
+      "source": [
+        "主办方提交"
+      ],
+      "source_url": [],
+      "credits": "志愿时长：每天 4 小时，可累计",
+      "deadline_iso": "2026-11-25",
+      "event_time_iso": "2026-12-05",
+      "tags": [
+        "志愿"
+      ],
+      "status": "active",
+      "confidence": "确认",
+      "pending": [],
+      "privacy": [],
+      "raw": "【志愿招募】车站春运志愿服务开始报名\n服务时间：2026年12月5日—12月20日（周末上岗）\n集合地点：大学生活动中心一楼大厅\n面向人群：大二、大三学生，能连续参加 3 天以上\n报名截止：11月25日 12:00\n报名方式：扫描推送内二维码填写表格，审核通过后入群\n主办：校青年志愿者协会\n志愿时长：每天 4 小时，可累计",
+      "created_at": "2026-11-12T09:00:00",
+      "updated_at": "2026-11-12T09:00:00"
+    },
+    {
+      "id": "evt-fab2f73222",
+      "name": "讲座预告｜AI 与脑科学",
+      "aliases": [],
+      "category": "讲座",
+      "event_time": "11月20日（周四）19:00",
+      "location": "待确认",
+      "deadline": "待确认",
+      "audience": "待确认",
+      "signup": "待确认",
+      "organizer": "图书馆",
+      "source": [
+        "公众号"
+      ],
+      "source_url": [
+        "https://mp.weixin.qq.com/s/DEMO-LECTURE"
+      ],
+      "credits": "待确认",
+      "deadline_iso": null,
+      "event_time_iso": "2026-11-20 19:00",
+      "tags": [
+        "AI",
+        "讲座"
+      ],
+      "status": "active",
+      "confidence": "部分待确认",
+      "pending": [
+        "audience",
+        "deadline",
+        "location",
+        "signup"
+      ],
+      "privacy": [],
+      "raw": "讲座预告｜AI 与脑科学\n主讲：李文教授\n时间：11月20日（周四）19:00\n主办：图书馆\n欢迎感兴趣的师生参加",
+      "created_at": "2026-11-12T09:00:00",
+      "updated_at": "2026-11-12T09:00:00"
+    }
+  ]
+}

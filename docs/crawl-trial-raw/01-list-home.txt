@@ -1,0 +1,12 @@
+﻿python.exe : ⚠️ 抓取失败 https://www5.ahu.edu.cn/sjxx/: HTTP Error 412: Precondition Failed
+所在位置 行:6 字符: 72
++ ... -8'; $out = & python scripts/fetch_web.py --list-url "https://www.ahu ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (⚠️ 抓取失败 https:/...ondition Failed:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⚠️ 抓取失败 https://www6.ahu.edu.cn/xzxx/: HTTP Error 412: Precondition Failed
+⚠️ 抓取失败 http://webplus.ahu.edu.cn/_s6/_t992/main.psp: timed out
+没有可处理的详情页。
+== 列表页提取到 137 个详情链接（取前 3 个）==
+
