@@ -26,7 +26,7 @@ event-match/
 ├── SKILL.md                    # 触发条件、步骤、输出、硬约束
 ├── README.md                   # 本文件
 ├── SETUP.md                    # 环境与依赖
-├── LICENSE                     # MIT
+├── LICENSE                     # 个人学习使用许可（保留所有权利）
 ├── docs/
 │   ├── design-note.md          # 设计说明（≤1 页）
 │   └── transcripts.md          # 真实运行记录，含失败案例

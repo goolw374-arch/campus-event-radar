@@ -45,7 +45,7 @@ event-verify/
 ├── SKILL.md                        # 触发条件、执行步骤、输出、硬约束
 ├── README.md                       # 本文件
 ├── SETUP.md                        # 环境与依赖（零依赖）
-├── LICENSE                         # MIT（与另两个 Skill 同版权行）
+├── LICENSE                         # 个人学习使用许可（保留所有权利）
 ├── docs/
 │   ├── design-note.md              # 设计说明（≤1 页，含"模型本来不会什么"对照表）
 │   └── transcripts.md              # 对话实录（占位骨架，待真实运行后补录）

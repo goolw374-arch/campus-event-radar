@@ -84,4 +84,4 @@ python skills/event-match/scripts/match.py --out data/digests.md --plan data/pus
 5. **单库无并发控制**：`data/events.json` 为整文件读写，不适合多人同时投稿；量大后再考虑拆分或换存储。
 
 ## 许可
-Skill 代码为 MIT（见 `skills/*/LICENSE`）；示例数据为虚构；第三方资源清单见 [`../third-party/licenses.md`](../third-party/licenses.md)。
+个人学习使用许可，保留所有权利（见根目录 `LICENSE`）；示例数据为虚构；第三方资源清单见 [`../third-party/licenses.md`](../third-party/licenses.md)。

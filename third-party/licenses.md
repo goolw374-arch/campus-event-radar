@@ -28,13 +28,15 @@
 ## 2. 本项目自产内容的许可
 | 内容 | 位置 | 许可 |
 |---|---|---|
-| `ingest.py` 及其文档 | `skills/event-ingest/` | MIT（`skills/event-ingest/LICENSE`） |
-| `match.py` 及其文档 | `skills/event-match/` | MIT（`skills/event-match/LICENSE`） |
-| `verify.py` 及其文档 | `skills/event-verify/` | MIT（`skills/event-verify/LICENSE`） |
-| 文档、模板、测试用例 | `docs/`、`examples/`、`*/tests/`、`*/assets/` | 随各自 Skill 的 MIT 一并授权 |
-| Logo（`logo-*.svg`） | `assets/` | 本项目自绘，随本项目按 MIT 授权，无第三方素材 |
+| `ingest.py` 及其文档 | `skills/event-ingest/` | 个人学习使用许可（`skills/event-ingest/LICENSE`） |
+| `match.py` 及其文档 | `skills/event-match/` | 个人学习使用许可（`skills/event-match/LICENSE`） |
+| `verify.py` 及其文档 | `skills/event-verify/` | 个人学习使用许可（`skills/event-verify/LICENSE`） |
+| `ocr.py` 及其文档 | `skills/event-ocr/` | 个人学习使用许可（`skills/event-ocr/LICENSE`） |
+| 文档、模板、测试用例 | `docs/`、`examples/`、`*/tests/`、`*/assets/` | 随仓库许可 |
+| Logo（`logo-*.svg`） | `assets/` | 本项目自绘，随本项目按个人学习使用许可，无第三方素材 |
 
-> 版权行现行写法：`活动雷达项目组（Campus Event Radar）`。共四份 LICENSE（根目录 1 份 + 三个 Skill 各 1 份），均为 MIT 全文。
+> 版权行现行写法：`活动雷达项目组（Campus Event Radar）`。共五份 LICENSE（根目录 1 份 + 四个 Skill 各 1 份），
+> 内容均为「个人学习使用许可，保留所有权利」：仅供学习参考，商业使用 / 生产部署 / 再分发需作者书面许可。
 > 如需具名到个人或学校组织，只改这四份 LICENSE 的版权行即可，不影响其他文件。
 
 ## 3. 数据授权边界（最容易出事的部分）
