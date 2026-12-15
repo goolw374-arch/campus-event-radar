@@ -23,13 +23,13 @@ python tests/ask_test.py
 
 | 项 | 值 |
 |---|---|
-| 应用版本 | YOYO Claw 赛事专用 20.0.0.9（SP22） |
+| 应用版本 | YOYO Claw 20.0.0.9 |
 | 系统 | Windows 11（x64） |
 | Python | 3.12（零第三方依赖） |
 | 模型 | honor:auto:auto（DeepSeek-V4） |
 | Bot 版本 | 活动雷达 v0.1.0 |
 | Skill 版本 | event-ingest / event-match / event-verify / event-ocr 均 0.1.0 |
-| 测试人 | 参赛者（姓名与学号已隐去） |
+| 测试人 | 项目维护者 |
 | 测试日期 | 2026-11-18 |
 | 合计 | 209 条断言，全部通过 |
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""把 skills/ 下每个 Skill 单独打包成 ZIP（赛事提交用）。
+"""把 skills/ 下每个 Skill 单独打包成 ZIP（分发用）。
 
   python scripts/package_skills.py            # 输出 dist/skills/event-ingest.zip 等
   python scripts/package_skills.py --check    # 只校验必交文件齐不齐，不打包
@@ -49,7 +49,7 @@ def check_skill(skill_dir: Path) -> list[str]:
             problems.append(f"内容过短，疑似占位：{rel}")
     setup = (skill_dir / "SETUP.md").read_text(encoding="utf-8").lower()
     if re.search(r"pip install|requirements\.txt", setup):
-        problems.append("SETUP.md 里出现 pip install / requirements.txt（赛事不允许运行时安装依赖）")
+        problems.append("SETUP.md 里出现 pip install / requirements.txt（运行时不允许安装依赖）")
     tests = skill_dir / "tests"
     if tests.exists():
         n = len(list(tests.rglob("*.py")))

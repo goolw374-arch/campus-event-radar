@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""录屏演示数据准备：把 data/ 重置成一场"有戏"的演示状态。
+"""演示数据准备：把 data/ 重置成一场"有戏"的演示状态。
 
 做的事：
   ① 备份现有 data/events.json + data/profiles.json（带时间戳，可回滚）
@@ -12,7 +12,7 @@
     python scripts/seed_demo.py                   # 按今天日期准备
     python scripts/seed_demo.py --now 2026-11-16  # 指定"今天"，便于可复现
 
-注意：演示数据全部虚构；录屏时请在画面上说明"演示数据"。
+注意：演示数据全部虚构；演示时请说明"演示数据"。
 """
 from __future__ import annotations
 
@@ -82,7 +82,7 @@ def run_ingest(args: list[str]) -> tuple[int, str]:
 
 def main(argv: list[str] | None = None) -> int:
     force_utf8()
-    ap = argparse.ArgumentParser(description="准备录屏演示数据（全部虚构）")
+    ap = argparse.ArgumentParser(description="准备演示数据（全部虚构）")
     ap.add_argument("--now", default=None, help="覆盖今天 YYYY-MM-DD")
     ap.add_argument("--reset-profiles", action="store_true",
                     help="连画像一起重置（默认保留现有 profiles.json：兴趣/屏蔽属于用户数据）")

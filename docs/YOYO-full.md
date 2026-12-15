@@ -66,8 +66,8 @@ python skills/event-match/scripts/match.py --now $today `
 ## 6. 目录与数据规矩
 - 运行时数据只写 `data/`；**不要把 `data/`、`evidence/` 塞进 Skill ZIP**（Skill 目录要能独立打包自测）。
 - `examples/` 与 `*/tests/fixtures/` 是虚构样例，任何时候都不能当真实活动推出去。
-- **原文落盘统一放 `data/raw/`，不要写在项目根目录**（根目录只留作品文件）。
-- 新证据进 `evidence/`：文本记录写 `evidence/*.md`，截图 `evidence/screenshots/NN-说明.png`，录屏 `evidence/recordings/NN-说明.mp4`，并在 `test-record.md` 里登记编号。
+- **原文落盘统一放 `data/raw/`，不要写在项目根目录**（根目录只留项目文件）。
+- 新证据进 `evidence/`：文本记录写 `evidence/*.md`，并在 `test-record.md` 里登记编号。
 - 用户发来的手机号/学号先脱敏（`138****0000`）再入库；库里只存匿名 `user_id`。
 
 ## 7. 明确不做（脚本与助手都不做）

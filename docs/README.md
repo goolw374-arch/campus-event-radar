@@ -15,7 +15,9 @@ campus-event-radar/
 ├── YOYO.md                   # 项目级指令：命令与验收
 ├── skills/
 │   ├── event-ingest/         # 接收与归一化
-│   └── event-match/          # 兴趣匹配与推送
+│   ├── event-match/          # 兴趣匹配与推送
+│   ├── event-verify/         # 可信度核验
+│   └── event-ocr/            # 海报/截图识别
 ├── data/                     # 运行时数据
 │   ├── events.json           # 活动库主存储
 │   ├── events.md             # 活动库表格视图
@@ -23,7 +25,7 @@ campus-event-radar/
 │   └── sources.json          # 来源登记与抓取策略
 ├── docs/                     # 本目录：项目说明与设计卡
 ├── examples/                 # 虚构演示数据与演示脚本
-├── evidence/                 # 测试记录、截图、录屏
+├── evidence/                 # 测试记录与开发证据
 └── third-party/              # 第三方资源与许可证清单
 ```
 
@@ -43,8 +45,8 @@ cd campus-event-radar
 python examples/run_demo.py                    # 产物写到 examples/out/
 
 # 2) 评测
-python skills/event-ingest/tests/run_tests.py  # 期望：共 44 条，全部通过。
-python skills/event-match/tests/run_tests.py   # 期望：共 14 条，全部通过。
+python skills/event-ingest/tests/run_tests.py  # 期望：共 51 条，全部通过。
+python skills/event-match/tests/run_tests.py   # 期望：共 43 条，全部通过。
 
 # 3) 看结果
 #   examples/out/events.md      活动库表格（含合并后的来源与待确认项）

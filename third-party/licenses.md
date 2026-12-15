@@ -23,7 +23,7 @@
 
 | 能力 | 来源 | 说明 |
 |---|---|---|
-| OCR | 使用**操作系统内置** OCR（Windows.Media.Ocr，系统自带） | 非第三方库/云服务；不引入依赖、不上传图片到外部；其他平台可用 tesseract（可选，不随作品分发） |
+| OCR | 使用**操作系统内置** OCR（Windows.Media.Ocr，系统自带） | 非第三方库/云服务；不引入依赖、不上传图片到外部；其他平台可用 tesseract（可选，不随本项目分发） |
 
 ## 2. 本项目自产内容的许可
 | 内容 | 位置 | 许可 |
@@ -32,7 +32,7 @@
 | `match.py` 及其文档 | `skills/event-match/` | MIT（`skills/event-match/LICENSE`） |
 | `verify.py` 及其文档 | `skills/event-verify/` | MIT（`skills/event-verify/LICENSE`） |
 | 文档、模板、测试用例 | `docs/`、`examples/`、`*/tests/`、`*/assets/` | 随各自 Skill 的 MIT 一并授权 |
-| Logo（`logo-*.svg`） | `assets/` | 本项目自绘，随作品按 MIT 授权，无第三方素材 |
+| Logo（`logo-*.svg`） | `assets/` | 本项目自绘，随本项目按 MIT 授权，无第三方素材 |
 
 > 版权行现行写法：`活动雷达项目组（Campus Event Radar）`。共四份 LICENSE（根目录 1 份 + 三个 Skill 各 1 份），均为 MIT 全文。
 > 如需具名到个人或学校组织，只改这四份 LICENSE 的版权行即可，不影响其他文件。

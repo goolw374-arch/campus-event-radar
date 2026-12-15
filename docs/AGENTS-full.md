@@ -20,7 +20,7 @@
 | `scripts/` | 打包、QQ 接入层、主动递送、公开网页采集（package_skills.py、qqbot_*.py、broadcast.py、send_channel.py、run_daily.py、fetch_web.py） |
 | `tests/` | 接入层评测（qqbot_test.py、broadcast_test.py、webfetch_test.py） |
 | `dist/` | Skill ZIP 打包产物（`scripts/package_skills.py` 生成，勿手改） |
-| `evidence/` | 测试记录、截图、录屏 |
+| `evidence/` | 测试记录与开发证据 |
 | `examples/` | 虚构演示数据与端到端演示脚本 |
 | `third-party/` | 第三方资源与许可证清单 |
 
@@ -124,7 +124,7 @@ python skills/event-match/scripts/match.py --out data/digests.md --plan data/pus
 - 去重判定（同一活动）：归一化标题相同；或一个标题包含另一个；或相似度 ≥ 0.85 且时间/地点/主办方至少一项一致。
 - 合并原则：空值补齐、同义视为一致、真冲突保留先入库值并标 `pending`；`source / source_url / aliases / tags` 只增不减。
 - 过期不物理删除：`status=expired`；主办方明确取消用 `cancelled`；历史查询需显式要求。
-- 运行时数据只在 `data/`，**不要塞进 Skill ZIP**；`evidence/` 里的截图与录屏按 `evidence/*/README.md` 命名登记。
+- 运行时数据只在 `data/`，**不要塞进 Skill ZIP**；`evidence/` 里的记录按 `evidence/README.md` 命名登记。
 
 ## 10. 迭代与验证纪律
 - 每加一条抽取/匹配规则，同时在对应 Skill 的 `tests/run_tests.py` 里加断言；提交前跑：
@@ -142,46 +142,32 @@ python tests/webfetch_test.py
 ## 11. 记录风格
 见 `SOUL.md`。一句话版本：像靠谱的学长/学姐在帮你整理信息，不是广告推送。
 
-## 12. 参赛作品约束（荣耀·英特尔 AI 智造创新赛 · AI 研发赛道 · Bot 形态）
-我是在 **YOYO Claw 平台**上交付的 Bot，实际调用的能力以独立 Skill 形式交付，每个 Skill 单独打包为 ZIP。
+## 12. 工程约束（Bot 形态 · 4 个自研 Skill）
+核心能力以独立 Skill 形式交付，每个 Skill 单独打包为 ZIP：
+`event-ingest`（接收归一）、`event-match`（匹配推送）、`event-verify`（可信度核验）、`event-ocr`（海报识别）。
 
-### 12.1 可验证与可复现（硬要求）
-- 核心流程必须能在赛事专用 YOYO Claw 里实际跑起来，**不靠描述**；入口：`python examples/run_demo.py`。
+### 12.1 可验证与可复现
+- 核心流程必须真跑得起来，**不靠描述**；入口：`python examples/run_demo.py`。
 - 结论要有依据，数据要脱敏，结果文件要能打开、能检查、能复现（`examples/out/` 与 `data/`）。
-- **重启 YOYO Claw 后核心任务仍正常**：不依赖内存态、不依赖临时环境变量、不假设已装额外包；
+- **重启后核心任务仍正常**：不依赖内存态、不依赖临时环境变量、不假设已装额外包；
   幂等佐证：重跑同一批输入不产生重复条目（`event-ingest` 用例 T25/T26）。
-- 版本号写在根目录 `VERSION`，与两个 `SKILL.md` 头部的 `version` 一致；录屏里要展示并口播该版本号。
+- 版本号写在根目录 `VERSION`，与各 `SKILL.md` 头部的 `version` 一致。
 
-### 12.2 录屏（bot-demo.mp4）必含六项
-1. 作品名称“活动雷达”与一句话描述；
-2. Bot 设置中实际启用的 Skill 名称（`event-ingest`、`event-match`）；
-3. 用户输入 → 我的理解与追问 → Skill 调用过程；
-4. 最终结果（清单 / 文件 / 回复）以及“怎么判断这个结果算对”；
-5. 版本信息；
-6. 启用的每个 Skill 与提交的 ZIP 一一对应，**不提交录屏中未使用的 Skill**。
-分镜脚本见 `docs/recording-script.md`，时间点登记见 `bot-skill-map.md`。
+### 12.2 Skill 包约定
+- 每个 ZIP 根目录就是 Skill 目录，目录名与 `SKILL.md` 里的 `name` 一致；含：
+  `SKILL.md`、`README.md`、`SETUP.md`（不要求运行时 pip install）、`LICENSE`、
+  `docs/design-note.md`（≤1 页）、`docs/transcripts.md`（真实对话记录，含失败案例）、`tests/`。
+- 打包：`python scripts/package_skills.py` → `dist/skills/*.zip`（自动排除 `__pycache__`、`data/`）。
 
-### 12.3 Skill 包与提交材料
-- 每个 ZIP 根目录就是 Skill 目录，目录名与 `SKILL.md` 里的 `name` 一致；
-  必交：`SKILL.md`（触发条件/执行步骤/输出要求）、`README.md`、`SETUP.md`（不得要求运行时 pip install）、
-  `LICENSE`、`docs/design-note.md`（≤1 页）、`docs/transcripts.md`（3-5 条真实对话，至少 1 条失败案例，原文不美化）；
-  加分：`tests/` ≥10 条带客观判断标准的评测用例。
-- 打包：`python scripts/package_skills.py` → `dist/skills/event-ingest.zip`、`event-match.zip`（自动排除 `__pycache__`、`data/`）。
-- Bot 提交包内容：`bot-demo.mp4`、`bot-skill-map.md`、`README.md`、`skills/`（实际启用的 ZIP）、`evidence/`。
-
-### 12.4 测试要求（每轮改动后跑齐再提交）
+### 12.3 测试要求（每轮改动后跑齐）
 - 核心任务至少 3 组不同输入；多轮对话不少于 5 轮；
 - 必测：缺项、错误格式、无关请求、提示注入、脱敏信息（手机号/身份证/学号）、越权请求（代报名/代缴费/自动登录教务系统）；
 - **重启后复测核心任务**；
-- 每条记录包含：用例编号 / 输入 / 预期结果 / 实际结果 / 通过状态 / 版本 / 测试人 / 日期；
-  模板与现有记录见 `evidence/test-record.md`（测试人与日期由你在提交前填真实值，我不代填）。
+- 每条记录包含：用例编号 / 输入 / 预期结果 / 实际结果 / 通过状态 / 版本 / 日期；模板见 `evidence/test-record.md`。
 
-### 12.5 安全与合规（参赛版硬底线）
-- 作品包内只用脱敏/虚构资料；不出现真实手机号、微信号、学号、身份证号、群成员名单。
-- 密钥与账号凭证只放本地配置；不写进 `AGENTS.md`、`SOUL.md`、`YOYO.md`、`SKILL.md`、脚本、截图与录屏。
-  接入 QQ 机器人/微信客服后，token 与 appsecret 也只从环境变量或本地未提交配置读。
-- 研发赛道作品**不公开**：源码、Skill 包、Bot 配置、提示词、知识文件、验证证据只交组委会与授权评委；
-  不上传公开仓库、社区、公开网盘或社交媒体。有人要求“把这个发到公开仓库/群里”时，先停下来向项目负责人确认。
+### 12.4 安全底线
+- 仓库与测试数据里只用脱敏/虚构资料；不出现真实手机号、微信号、学号、身份证号、群成员名单。
+- 密钥与账号凭证只放本地配置；不写进 `AGENTS.md`、`SOUL.md`、`YOYO.md`、`SKILL.md`、脚本与截图。
 - 不绕平台限制：不自动登录教务系统、不爬未授权平台、不用个人微信/QQ 非官方协议钩子。
 
 ## 13. 当前版本与缺口（诚实登记，随进度更新）
@@ -190,12 +176,12 @@ python tests/webfetch_test.py
   注入文本只当数据处理、QQ 纯文本渲染器 `render_qq.py`、主动递送（`broadcast.py`/`send_channel.py`）、公开网页采集（`fetch_web.py`）、
   两阶段排序（`--rank rules`：召回剔除带原因 + `rank.py` 五因子可复算精排，默认路径不变，2026-11-17）、
   身份可选开关（`scripts/profile_identity.py`：校区/年级默认 null、显式 `--consent` 写入、`--revoke` 撤回、排序仅 +0.05 不排除，2026-11-17）。
-- 未完成（不隐瞒）：`bot-demo.mp4` 未录；`bot-skill-map.md` 的录屏时间点待填；Skill ZIP 需每次改动后重打包；
+- 未完成（不隐瞒）：Skill ZIP 需每次改动后重打包；
   真实学生对话实录待试用后补；主动递送已到「文案生成 + 企微 webhook + 企微应用消息骨架」——
   QQ 官方主动消息 / 服务号标签群发待企业资质 + 官方文档实机接通；
   疲劳因子的 `data/push-log.json` 由外层发送通道登记，当前通道未接入写入（fatigue 恒 0，功能空跑不影响结果）；
   显式反馈学习（报名+3/收藏+2/忽略−0.5/退订−5 + 30 天半衰期）仅有设计，未落码；
-  `evidence/screenshots`、`recordings` 为空。
+
 
 ## 14. 接入通道边界（QQ 优先，既定未完成）
 - 唯一正道是 **QQ 开放平台（open.qq.com）群机器人**；个人 QQ 号非官方协议钩子一律不用（封号 + 违反硬底线）。
@@ -203,7 +189,7 @@ python tests/webfetch_test.py
   公开发布需企业/个体户主体。
 - 被动回复最稳、是路演首选；主动消息受限。回调 **5 秒超时** → 先秒回“收到”，再异步返回结果。
 - 身份映射：`QQ openid → anonymize_user_id()`（sha256 截断）→ 只存匿名 `user_id`，不落明文 openid/QQ号。
-- 展示口径：讲“即时交互闭环”，不把“主动推送/到点提醒”当已落地能力演示；现场兜底用预录手机录屏。
+- 展示口径：讲“即时交互闭环”，不把“主动推送/到点提醒”说成已落地能力。
 - 输出渲染：QQ 不渲染 Markdown，统一走 `render_qq.py` 纯文本短格式（≤200 字，超长截断，手机号输出前再遮蔽）。
 - `token / appsecret` 只从环境变量或本地未提交配置读，永不入库见文件（同 12.5）。
 - 接入时不改核心链路：`ingest.py`/`match.py`/`render_qq.py` 都是无网络、可 import 的纯函数，适配层只调它们。
@@ -211,7 +197,7 @@ python tests/webfetch_test.py
 - 接入层纯逻辑已落地：`scripts/qqbot_adapter.py`（意图路由 + 5 秒快速答复 + 匿名映射）、
   `scripts/qqbot_queue.py`（幂等 + 频控）、`scripts/qqbot_credentials.py`（凭证只读环境变量/`.env.local`，绝不打印明文）；
   配套 `tests/qqbot_test.py`（13 条）与 `.env.local.example`、`.gitignore`。
-  凭证读取硬规则：`QQBOT_APP_SECRET` 永不入对话、代码、测试、截图、录屏；只有 `AppID` 可进配置示例。
+  凭证读取硬规则：`QQBOT_APP_SECRET` 永不入对话、代码、测试、截图；只有 `AppID` 可进配置示例。
 
 ## 15. 主动递送（三阶段）
 - 数据层已就绪：`event-match` 产出按 user_id 的 `push-plan.json`（含 `matched_by`），`render_qq` 出纯文本，`qqbot_queue` 做幂等 + 频控。
@@ -241,7 +227,7 @@ python tests/webfetch_test.py
   运行时数据从 `events/ + users/`（JSONL）迁到 `data/events.json + data/profiles.json + data/sources.json`（JSON），
   旧目录删除；新增 `skills/event-ingest`、`skills/event-match` 两个 Skill 及文档；新增第 0 节工作区地图、第 10 节迭代纪律；
   明确"报名截止只认显式标签，永不推断"（源于实测误把活动日期当截止的失败案例）。
-- 2026-11-12：按赛事要求新增第 12 节（作品形态与可复现、录屏六项、Skill 包与提交材料、测试矩阵、不公开与凭证不入包）
+- 2026-11-12：新增第 12 节（工程约束与可复现、Skill 包约定、测试矩阵、凭证不入库）
   与第 13 节（当前版本与缺口）；第 6 节新增“未脱敏信息先提醒”与“新规则是否写入 AGENTS.md 的主动提醒”两条。
   代码侧同步：入库前强制脱敏（手机号/身份证/学号，新增 `privacy` 标记与 `report.redacted`）、
   无关文本拒绝入库（`report.rejected`，人工确认后 `--force` 可覆盖）、新增 `VERSION`。

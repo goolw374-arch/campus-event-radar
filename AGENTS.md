@@ -65,10 +65,10 @@ python scripts/run_daily.py --now YYYY-MM-DD --record                          #
 改规则就加断言；提交前跑 9 个套件（合计 182 条）：`skills/*/tests/run_tests.py` +
 `tests/{qqbot,webfetch,broadcast,ical,campus_sync,ask}_test.py`。结论只贴真实输出。
 
-## 参赛约束（Bot 形态 · 3 个自研 Skill）
-- 三个 Skill 各自独立打包，解压即可跑测试；不互相 import。
-- 核心流程必须能在赛事专用 YOYO Claw 里实跑，不靠描述；重启后仍可复现（幂等）。
-- 可复现材料：`docs/reproduce.md`、`docs/replay-samples.md`、`evidence/test-record.md`。
+## 工程约束（Bot 形态 · 4 个自研 Skill）
+- 四个 Skill 各自独立打包，解压即可跑测试；不互相 import。
+- 核心流程必须真跑得起来，不靠描述；重启后仍可复现（幂等）。
+- 可复现材料：`docs/reproduce.md`、`evidence/test-record.md`。
 
 ## 细节去哪找
 | 主题 | 文件 |

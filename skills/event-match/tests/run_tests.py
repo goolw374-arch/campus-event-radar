@@ -31,7 +31,7 @@ TOTAL = 0
 SKIPPED: list[str] = []
 
 # 依赖「工作区 scripts/」的用例：单独解压 ZIP 时这些脚本不在包内，
-# 按 SKIP 处理（不算失败），保证「组委会单独解压也能复跑本 Skill 的其余用例」。
+# 按 SKIP 处理（不算失败），保证「单独解压也能复跑本 Skill 的其余用例」。
 PROJECT = HERE.parents[2]
 _NEED = ("profile_identity.py", "feedback.py", "corrections.py")
 EXTERNAL_OK = any(all((d / n).exists() for n in _NEED)

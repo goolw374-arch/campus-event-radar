@@ -53,7 +53,7 @@ data/inbox/xxx.txt
 python skills/event-ingest/scripts/ingest.py --input data/inbox/xxx.txt --source "学生转发"
 ```
 
-本作品的主链路就是人工投喂；抓取只是可选入口。**抓不到不等于做不到。**
+本项目的主链路就是人工投喂；抓取只是可选入口。**抓不到不等于做不到。**
 
 ## 5. 红线（与 AGENTS.md 硬底线一致）
 
@@ -66,7 +66,7 @@ python skills/event-ingest/scripts/ingest.py --input data/inbox/xxx.txt --source
 
 1. 拿**一个真实详情页 URL**，`--url --dry-run` 试一次；
 2. 200 且 `would_add` 有名字 → 可抓，继续找同类详情页；
-3. 412/超时 → 该主机被 WAF 拦（换 UA 通常无效，本作品不改 UA）；
+3. 412/超时 → 该主机被 WAF 拦（换 UA 通常无效，本项目不改 UA）；
 4. 200 但拒收 → 检查这个 URL 到底是详情页还是栏目页。
 
 **先做这一步，再决定要不要批量抓。**
