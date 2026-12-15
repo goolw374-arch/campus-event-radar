@@ -85,3 +85,5 @@ python skills/event-match/scripts/match.py --out data/digests.md --plan data/pus
 
 ## 许可
 个人学习使用许可，保留所有权利（见根目录 `LICENSE`）；示例数据为虚构；第三方资源清单见 [`../third-party/licenses.md`](../third-party/licenses.md)。
+
+授权联系：3201344892@qq.com
