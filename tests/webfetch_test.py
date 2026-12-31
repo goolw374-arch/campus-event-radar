@@ -175,7 +175,7 @@ print()
 import ocr_backends as ob  # noqa: E402
 
 _names = ob.available()
-check("W21", "至少有一个可用 OCR 引擎", bool(_names) and "windows" in _names, True)
+check("W21", "至少有一个可用 OCR 引擎", bool(_names) and (sys.platform != "win32" or "windows" in _names), True)
 
 _higher = ob.score_text("活动名称：学术讲座 时间：11月24日 14:30 地点：理工楼")
 _lower = ob.score_text("讲 座 时 间 1 1 月 2 4 日")
@@ -193,6 +193,45 @@ check("W24", "拆分数字归一（1 1 月 → 11 月）",
 _st = ocr.structure_text("学术讲座:具身智能与机器人安徽大学。人工智能学院讲座时间2026年11月24日14:30")
 check("W25", "标题在字段标签前保留（不被当噪音删）",
       _st.splitlines()[0].startswith("活动名称：学术讲座"), True)
+
+# W26–W39：详情页标题、导航和报名截止的边界
+title = "2026-2027学年校园创新大赛"
+check("W26", "多级面包屑与站点后缀，保留学年连字符",
+      fw.clean_page_title(f"当前位置：首页 / 通知公告 / 正文 / {title} - 科研院"), title)
+check("W27", "去掉连续重复标题，保留短正文和含数字的字段",
+      fw.page_to_ingest_text(title, f"首页 / 通知公告 / 正文\n{title}\n{title}\n各学院：\n地点：A座"),
+      f"活动名称：{title}\n各学院：\n地点：A座")
+check("W28", "数学比较符不是导航", fw.strip_nav_lines("要求：成绩 > 80 分"), "要求：成绩 > 80 分")
+
+
+def deadline_fields(body):
+    record = ingest.extract(fw.page_to_ingest_text(title, body), NOW)
+    return record["deadline"], record["deadline_iso"], "deadline" in record["pending"]
+
+
+check("W29", "正式通知中的提交日期不含句尾",
+      deadline_fields("请于 2026 年 11 月 30 日前提交申请。"),
+      ("2026 年 11 月 30 日", "2026-11-30", False))
+check("W30", "标签后只取日期和时间",
+      deadline_fields("报名截止时间为2026年11月30日 17:00，请各学院及时报送。"),
+      ("2026年11月30日 17:00", "2026-11-30", False))
+check("W31", "未知截止不借用后文日期",
+      deadline_fields("报名截止时间另行通知，讲座将于11月30日举行。"), (None, None, True))
+check("W32", "无效日历日期待确认", deadline_fields("报名截止：2026年2月30日"), (None, None, True))
+check("W33", "短句日期不带后文", deadline_fields("截止时间为11月30日请勿迟交"),
+      ("11月30日", "2026-11-30", False))
+check("W34", "日期选项待确认", deadline_fields("报名截止：11月20日或11月21日"), (None, None, True))
+check("W35", "保留相对时间与时刻", deadline_fields("报名截止：明天 17:00。"),
+      ("明天 17:00", (NOW + dt.timedelta(days=1)).date().isoformat(), False))
+check("W36", "下周五和中文时刻", deadline_fields("报名截止：下周五晚上七点"),
+      ("下周五晚上七点", "2026-11-20", False))
+check("W37", "大后天不能识别成后天", deadline_fields("截止日：大后天"),
+      ("大后天", "2026-11-18", False))
+check("W38", "不跨句匹配提交动词",
+      deadline_fields("活动于11月28日之前举行。提交方式另行通知。"), (None, None, True))
+check("W39", "HTML 转义的面包屑与标题",
+      fw.clean_page_title(fw.extract_title("<h1>首页 &gt; 通知公告 &gt; AI &amp; 机器人论坛</h1>")),
+      "AI & 机器人论坛")
 
 print(f"共 {TOTAL} 条，失败 {len(FAILS)} 条：{FAILS}" if FAILS else f"共 {TOTAL} 条，全部通过。")
 sys.exit(1 if FAILS else 0)

@@ -52,6 +52,16 @@ python skills/event-ingest/scripts/ingest.py --input raw.txt --source 公众号 
 
 看 `report`：`merged` 正常；`conflicts` 转成一句追问；`pending` 里有 `deadline` 先别推；`rejected` 回问用户。
 
+## 采集公开网页
+
+把单条通知的**详情页 URL** 传给 `--url`，先用 `--dry-run` 核对标题和报名截止日期。首页、栏目页不作为单条活动入库。仅当静态列表中直接给出了详情链接时才使用 `--list-url`，详见[采集规范](docs/crawl-howto.md)。
+
+```bash
+python scripts/fetch_web.py --url "https://example.edu.cn/info/1026/6504.htm" --dry-run
+```
+
+例如，“报名截止时间另行通知，讲座将于 11 月 30 日举行”会把报名截止标为待确认，讲座日期不会用来填补它。
+
 ## 目录
 
 ```

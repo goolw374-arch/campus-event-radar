@@ -26,7 +26,7 @@ from pathlib import Path
 
 MISSING = "待确认"
 WEEKDAY_CN = {"一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "日": 7, "天": 7}
-RELATIVE_DAYS = {"今天": 0, "明天": 1, "后天": 2, "大后天": 3}
+RELATIVE_DAYS = {"今天": 0, "明天": 1, "大后天": 3, "后天": 2}
 
 # (关键词, 权重)：按加权计分判类型，避免「图书馆报告厅」里的「报告」误判为讲座。
 CATEGORY_RULES = [
@@ -62,8 +62,8 @@ LABEL_PATTERNS = {
     "deadline": [r"(?:报名截止(?:时间)?|截止时间|截止日期|报名结束(?:时间)?|closed?\s*on)\s*[:：]?\s*([^\n；;]+)",
                  # 「请于11月30日前提交」「12月5日之前报送」这类中文公文表述
                  r"((?:\d{4}\s*年\s*)?\d{1,2}\s*月\s*\d{1,2}\s*日)\s*(?:前|之前|以前)"
-                 r"(?=.{0,20}(?:提交|报送|报名|上交|发送|完成))",
-                 r"(?:^|\n)\s*(?:截止|截止日|DDL|ddl)\s*[:：]?\s*([^\n；;]+)"],
+                 r"(?=[^，,。！？；;\n]{0,20}(?:提交|报送|报名|上交|发送|完成))",
+                 r"(?:^|\n)\s*(?:截止日|截止|DDL|ddl)\s*[:：]?\s*([^\n；;]+)"],
     "location": [r"(?:活动地点|活动场地|地点|地址|会场|演出地点)\s*[:：]\s*([^\n；;]+)"],
     "organizer": [r"(?:主办单位|主办方|承办单位|承办|组织单位|发起方|出题单位|主办)\s*[:：]\s*([^\n；;]+)",
                   r"(?:主讲人|报告人|讲者|null)\s*[:：]\s*([^\n；;]+)"],
@@ -428,6 +428,42 @@ def redact(text: str) -> tuple[str, list[str]]:
     return t, hits
 
 
+DEADLINE_RELATIVE = re.compile(
+    r"大后天|后天|明天|今天|(?:(?:本|这|下下?)?周|星期|礼拜)\s*[一二三四五六日天]"
+)
+DEADLINE_CLOCK = re.compile(
+    r"\s*(?:[（(](?:周|星期)[一二三四五六日天][）)]\s*)?"
+    r"(?:上午|下午|中午|晚上)?\s*(?:[01]?\d|2[0-3]|[一二三四五六七八九十两]{1,3})(?::[0-5]\d|[点时](?:[0-5]?\d分?|半)?)"
+    r"|\s*24:00"
+)
+
+
+def parse_deadline(value: str | None, now: dt.datetime) -> tuple[str | None, str | None]:
+    """只接受紧跟截止标签的日期，不在后面的叙述句里搜索其他日期。"""
+    if not value:
+        return None, None
+    text = re.sub(r"^(?:时间|日期)?\s*(?:延到|延期到|延长到|推迟到|改为|为|是|在|于|至)?\s*",
+                  "", value.strip())
+    original = text
+    text = cn_date_preprocess(fullwidth_to_halfwidth(text))
+    for pattern in (*DATE_PATTERNS, DEADLINE_RELATIVE):
+        date = pattern.match(text)
+        if date:
+            break
+    if not date:
+        return None, None
+    clock = DEADLINE_CLOCK.match(text, date.end())
+    end = clock.end() if clock else date.end()
+    if re.match(r"\s*(?:\d|或|至|到|[-~～—、]|暂定|待定|待确认|[（(]暂定)", text[end:]):
+        return None, None
+    iso, _ = parse_date(date.group(), now)
+    if not iso:
+        return None, None
+    # 数字归一后长度不变时，保留原通知中的标点写法。
+    source = original if len(original) == len(text) else text
+    return source[:end].strip(), iso
+
+
 def extract(raw_text: str, now: dt.datetime) -> dict:
     """从一段原始通知文本抽出候选活动记录（未入库）。"""
     text = raw_text.replace("\r\n", "\n").strip()
@@ -476,14 +512,6 @@ def extract(raw_text: str, now: dt.datetime) -> dict:
         raw_val = first_match(text, LABEL_PATTERNS[field])
         record[field] = inline.get(field) or raw_val
 
-    # 网页正文常把截止写成叙述长句（"…截止时间为2026年11月30日前，具体以X为准。"）：
-    # 只在明显过长时截到第一个句读，并去掉句首助词，避免整段话被当成截止日期。
-    if record["deadline"] and len(record["deadline"]) > 24:
-        head = re.split(r"[。；;，,]", record["deadline"])[0]
-        head = re.sub(r"^\s*(?:为|是|在|于)\s*", "", head).strip()
-        if head:
-            record["deadline"] = head
-
     # 名称是「第二百二十八场」这类场次号时，改用正文里的题目/主题
     if record.get("name") and re.search(r"^第[一二三四五六七八九十百零〇\d]+(场|讲|期)", record["name"]):
         m_title = re.search(r"(?:讲座)?题\s*目\s*[:：]\s*([^\n]+)|主\s*题\s*[:：]\s*([^\n]+)", text)
@@ -500,10 +528,6 @@ def extract(raw_text: str, now: dt.datetime) -> dict:
     if record.get("location"):
         record["location"] = re.sub(r"^(?:改到|改为|改成|变更为|调整为)\s*", "",
                                     record["location"]).strip()
-    # 截止：被「；另外…」污染时截断，并去掉「延到/延长到」
-    if record.get("deadline"):
-        dl = re.split(r"[；;]", record["deadline"])[0]
-        record["deadline"] = re.sub(r"^(?:延到|延期到|延长到|推迟到|改为)\s*", "", dl).strip()
 
     # 时间被地点污染（OCR 把「时间」和「地点」识成一行）：在场所词处截断
     if record.get("event_time"):
@@ -570,17 +594,13 @@ def extract(raw_text: str, now: dt.datetime) -> dict:
 
     record["tags"] = guess_tags(text, record["category"])
 
+    record["deadline"], record["deadline_iso"] = parse_deadline(record["deadline"], now)
     if record["name"] == MISSING:
         record["pending"].append("name")
     for field in ("event_time", "location", "deadline", "audience", "signup", "organizer"):
         if not record[field]:
             record["pending"].append(field)
 
-    if record["deadline"]:
-        iso, _ = parse_date(record["deadline"], now)
-        record["deadline_iso"] = iso
-    else:
-        record["deadline_iso"] = None
     if record["event_time"]:
         iso, when = parse_date(record["event_time"], now)
         record["event_time_iso"] = when or iso

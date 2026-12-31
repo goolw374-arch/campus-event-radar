@@ -35,6 +35,7 @@ import time
 import urllib.parse
 import urllib.request
 import urllib.robotparser
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -217,7 +218,7 @@ def extract_title(html: str) -> str | None:
     if not m:
         m = re.search(r"<title[^>]*>(.*?)</title>", html, re.S | re.I)
     if m:
-        return re.sub(r"<[^>]+>", "", m.group(1)).strip()
+        return unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
     return None
 
 
@@ -338,7 +339,10 @@ NAV_LINE = re.compile(
     r"^(首页|主页|返回|正文|上一篇|下一篇|分享|打印|关闭|更多|查看更多|通知公告|新闻动态|"
     r"您的位置|当前位置|引导页|网站首页|校内链接|友情链接|版权所有|联系我们|"
     r"学生|教职工|校友|访客|图书馆|English)$")
-BREADCRUMB = re.compile(r"[>＞›»]|您的位置|当前位置|引导页|首页\s*$")
+BREADCRUMB = re.compile(
+    r"^(?:(?:您的位置|当前位置)\s*[:：]?\s*)?"
+    r"(?:(?:网站首页|首页|主页|通知公告|新闻动态|正文)\s*[>＞›»/|｜-]\s*)+"
+)
 OFFICE_TAIL = re.compile(r"(处|办公室|学院|学校|大学|门户|网站|新闻网|宣传部|团委|科研院|教务处)$")
 # 标题像"站点/栏目名"时提示用户给具体详情页（而不是把首页当一条活动）
 SITE_NAME_TAIL = re.compile(r"(大学|学院|图书馆|通知公告|新闻动态|首页|主页|门户|新闻网|频道)$")
@@ -351,13 +355,13 @@ def clean_page_title(raw: str) -> str:
     否则会退化成用正文首行当名字。
     """
     t = re.sub(r"\s+", " ", (raw or "").strip())
-    t = re.sub(r"^(首页|通知公告|新闻动态|正文)\s*[>＞›»/|-]\s*", "", t)
-    for sep in (" - ", "-", "_", "｜", "|", "—"):
-        if sep in t:
-            head, tail = t.split(sep, 1)
-            if len(head) >= 8 and (len(tail) <= 24 or OFFICE_TAIL.search(tail.strip())):
-                t = head
-                break
+    t = BREADCRUMB.sub("", t)
+    # 从末尾识别站点，避免在学年（2026-2027）或活动名内部的连字符处截断。
+    suffix = re.search(r"(?:\s+-\s+|[_｜|—]|-)([^_｜|—-]+)$", t)
+    if suffix and suffix.start() >= 4:
+        tail = re.sub(r"[（(].*?[）)]$", "", suffix.group(1).strip())
+        if OFFICE_TAIL.search(tail) or SITE_NAME_TAIL.search(tail) or NAV_LINE.fullmatch(tail):
+            t = t[:suffix.start()]
     t = t.strip(" -·—_《》[]【】")
     if len(t) > 80:
         cut = re.split(r"[，,。；;（(]", t)[0].strip()
@@ -367,17 +371,13 @@ def clean_page_title(raw: str) -> str:
 
 def strip_nav_lines(text: str) -> str:
     """剥掉正文前的导航/面包屑行（只处理前置行，不动正文中间的段落）。"""
-    lines = [ln.strip() for ln in (text or "").split("\n")]
-    while lines:
-        first = lines[0]
-        if not first:
-            lines.pop(0)
+    lines = (ln.strip() for ln in (text or "").splitlines())
+    for line in lines:
+        first = BREADCRUMB.sub("", line)
+        if not first or NAV_LINE.fullmatch(first):
             continue
-        if NAV_LINE.match(first) or BREADCRUMB.search(first) or len(first) <= 8 and not re.search(r"\d", first):
-            lines.pop(0)
-            continue
-        break
-    return "\n".join(lines).strip()
+        return "\n".join([first, *lines]).strip()
+    return ""
 
 
 def page_to_ingest_text(title: str, body: str) -> str:
@@ -390,6 +390,12 @@ def page_to_ingest_text(title: str, body: str) -> str:
     if title:
         parts.append("活动名称：%s" % title)
     body = strip_nav_lines(body)
+    if title:
+        lines = body.splitlines()
+        start = 0
+        while start < len(lines) and (not lines[start] or lines[start] == title):
+            start += 1
+        body = "\n".join(lines[start:])
     if body:
         parts.append(body)
     return "\n".join(parts)
